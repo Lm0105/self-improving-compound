@@ -1,0 +1,59 @@
+{
+  "_comment": "self-improving-compound（SI-Compound）周度迭代装配 · 权威配置。由 cron 6f934308 于每周五 12:15 读取。",
+  "skill": "self-improving-compound",
+  "version": "1.0.0",
+  "updatedAt": "2026-09-14T10:58:00+08:00",
+  "cron": {
+    "jobId": "6f934308-30d6-4032-a4aa-008052e5826c",
+    "name": "每周五12:15迭代装配",
+    "schedule": { "kind": "cron", "expr": "15 12 * * 5", "tz": "Asia/Shanghai" },
+    "sessionTarget": "isolated",
+    "delivery": "none"
+  },
+  "scan": {
+    "skillRoots": ["skills/*/SKILL.md"],
+    "agentRoots": ["agents/*/SKILL.md"],
+    "agentSkillRoots": ["agents/*/skills/*/SKILL.md"],
+    "recursiveSkillGlobs": ["skills/@user_*/*/SKILL.md"]
+  },
+  "ignore": [
+    "skills/novel-parallel-writer",
+    "skills/reflection-compound",
+    "archive/",
+    ".trash/",
+    "node_modules/"
+  ],
+  "stubSignatures": [
+    "根据功能自动识别",
+    "_<name> skill_（模板页脚样式：^_[A-Za-z0-9-]+ skill_$"
+  ],
+  "stubRules": {
+    "maxBytes": 1500,
+    "requireTemplateSignature": true,
+    "templateMarkers": ["根据功能自动识别", "模板页脚 ^_[A-Za-z0-9-]+ skill_$"],
+    "pointerMarker": "本目录不是实现体，仅为路径指引",
+    "statuses": ["REAL", "POINTER", "STUB"],
+    "note": "2026-09-14 修订：旧 rule（<800B 且无「核心能力」小节）曾把 skillhub-preference 误判为桩件；改用模板签名句/页脚识别，并新增 POINTER 态"
+  },
+  "thresholds": {
+    "laggingDays": 14,
+    "warnLaggingCount": 6,
+    "failOnStubIncrease": true,
+    "excludeStubsFromIndependentCount": true
+  },
+  "internalizedInSoul": [
+    { "capability": "adaptive-reasoning", "soulSection": "P1·动态推理模式" },
+    { "capability": "document-pro", "soulSection": "文档处理专家" },
+    { "capability": "global-project-index", "soulSection": "全局项目检索" }
+  ],
+  "inventoryFile": "skills/_stub_manifest.json",
+  "ledgerFile": "skills/_stub_ledger_20260914.md",
+  "inventoryGenerator": "scripts/make_stub_manifest.py",
+  "steps": [
+    "读取本配置",
+    "扫描 skills/agents 的 SKILL.md（字节数 + mtime）",
+    "分类判定：REAL / POINTER / STUB / 已内化 / 缺失",
+    "quality gate 评估（PASS|WARN|FAIL）",
+    "输出报告并回复 HEARTBEAT_OK"
+  ]
+}
